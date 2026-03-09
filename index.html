@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PADILL · Minta Maaf</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #0f172a, #1e293b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: auto;
+        }
+
+        /* Rain background */
+        .rain-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .drop {
+            position: absolute;
+            width: 2px;
+            height: 20px;
+            background: linear-gradient(transparent, rgba(59, 130, 246, 0.6));
+            animation: rain 3s linear infinite;
+        }
+
+        @keyframes rain {
+            0% { transform: translateY(-10vh); opacity: 1; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+
+        /* Main card */
+        .final-card {
+            position: relative;
+            z-index: 10;
+            max-width: 950px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(12px);
+            border-radius: 60px;
+            padding: 45px 40px;
+            box-shadow: 0 40px 80px -20px #000, 0 0 0 4px rgba(245, 158, 11, 0.3) inset;
+            text-align: center;
+            border: 3px solid #f59e0b;
+        }
+
+        /* Header with number */
+        .header-number {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border-radius: 60px;
+            padding: 20px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            border: 3px solid #f59e0b;
+            color: white;
+        }
+
+        .number-display {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .number-display i {
+            font-size: 2.5rem;
+            color: #f59e0b;
+        }
+
+        .number-display .nomor {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: #2d3a5e;
+            padding: 5px 20px;
+            border-radius: 40px;
+        }
+
+        .badge-notif {
+            background: #f59e0b;
+            color: #0f172a;
+            padding: 8px 25px;
+            border-radius: 40px;
+            font-weight: 700;
+        }
+
+        /* From PADILL */
+        .from-padill {
+            font-size: 2.2rem;
+            color: #f59e0b;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 10px 0 20px;
+        }
+
+        /* Story Box (permintaan maaf) */
+        .story-box {
+            background: #fff7ed;
+            border-radius: 45px;
+            padding: 35px;
+            margin: 25px 0;
+            border: 3px dashed #f59e0b;
+            text-align: left;
+        }
+
+        .tear-icon {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #3b82f6;
+            margin-bottom: 15px;
+        }
+
+        .story-box p {
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: #334155;
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            background: #fef3c7;
+            color: #b45309;
+            font-weight: 700;
+            padding: 3px 15px;
+            border-radius: 40px;
+            display: inline-block;
+        }
+
+        .sad-moment {
+            font-size: 2rem;
+            font-weight: 800;
+            text-align: center;
+            color: #3b82f6;
+            margin: 25px 0;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        /* Mistakes list */
+        .mistakes-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .mistake-item {
+            background: white;
+            border-radius: 50px;
+            padding: 18px 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border: 2px solid #fbbf24;
+            box-shadow: 0 5px 0 #f59e0b;
+        }
+
+        .mistake-icon {
+            width: 55px;
+            height: 55px;
+            background: #fbbf24;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .mistake-text {
+            flex: 1;
+            font-size: 1.2rem;
+            color: #1e293b;
+            font-weight: 500;
+        }
+
+        .mistake-text strong {
+            color: #dc2626;
+        }
+
+        /* Promise section */
+        .promise-section {
+            background: #e6f0fa;
+            border-radius: 40px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 3px solid #3b82f6;
+        }
+
+        .promise-title {
+            font-size: 2rem;
+            color: #1e3a8a;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .promise-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .promise-card {
+            flex: 1 1 160px;
+            background: white;
+            border-radius: 30px;
+            padding: 20px 10px;
+            border: 2px solid #3b82f6;
+            transition: 0.3s;
+        }
+
+        .promise-card:hover {
+            transform: translateY(-8px);
+            background: #eff6ff;
+        }
+
+        .promise-card i {
+            font-size: 2.8rem;
+            color: #3b82f6;
+            margin-bottom: 10px;
+        }
+
+        .promise-card p {
+            font-weight: 600;
+            color: #1e3a8a;
+        }
+
+        /* Question Box */
+        .question-box {
+            background: #fff7ed;
+            border-radius: 50px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 3px solid #f59e0b;
+        }
+
+        .question-box h2 {
+            font-size: 2rem;
+            color: #7b341e;
+            margin-bottom: 25px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-choice {
+            border: none;
+            border-radius: 60px;
+            padding: 20px 40px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            border: 4px solid white;
+            transition: 0.3s;
+            min-width: 250px;
+            justify-content: center;
+        }
+
+        .btn-maaf {
+            background: linear-gradient(145deg, #10b981, #059669);
+            box-shadow: 0 20px 40px #10b98180;
+        }
+
+        .btn-maaf:hover {
+            transform: scale(1.05);
+            box-shadow: 0 25px 50px #10b981;
+        }
+
+        .btn-belum {
+            background: linear-gradient(145deg, #ef4444, #dc2626);
+            box-shadow: 0 20px 40px #ef444480;
+        }
+
+        .btn-belum:hover {
+            transform: scale(1.05);
+            box-shadow: 0 25px 50px #ef4444;
+        }
+
+        .btn-wa {
+            background: #25d366;
+            border: none;
+            border-radius: 60px;
+            padding: 15px 30px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 15px 30px #25d36680;
+            border: 4px solid white;
+            margin-top: 15px;
+        }
+
+        .btn-wa:hover {
+            background: #20bd5a;
+        }
+
+        /* Response Section */
+        .response-section {
+            margin-top: 30px;
+            display: none;
+        }
+
+        .response-card {
+            background: #f0f9ff;
+            border-radius: 50px;
+            padding: 30px;
+            border: 5px solid #3b82f6;
+            animation: pop 0.5s ease;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .response-card h2 {
+            color: #1e3a8a;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .wa-notification {
+            background: #dcf8c6;
+            border-radius: 40px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 3px solid #25d366;
+        }
+
+        .message-preview {
+            background: #f3f4f6;
+            border-radius: 30px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+            font-size: 1rem;
+            color: #1f2937;
+            max-height: 250px;
+            overflow-y: auto;
+            border: 2px solid #d1d5db;
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body>
+    <!-- Rain background -->
+    <div class="rain-bg" id="rainBg"></div>
+
+    <!-- Main Card -->
+    <div class="final-card">
+        <!-- Header dengan nomor tujuan -->
+        <div class="header-number">
+            <div class="number-display">
+                <i class="fas fa-phone-alt"></i>
+                <span class="nomor"></span>
+            </div>
+            <div class="badge-notif">
+                <i class="fas fa-bell"></i> 
+            </div>
+        </div>
+
+        <!-- From PADILL -->
+        <div class="from-padill">
+            <i class="fas fa-user-circle"></i> PADILL
+        </div>
+
+        <h1>MINTA MAAF</h1>
+
+        <!-- STORY BOX (Permintaan Maaf) -->
+        <div class="story-box">
+            <div class="tear-icon">
+                <i class="fas fa-sad-tear"></i> <i class="fas fa-heart-broken"></i> <i class="fas fa-sad-cry"></i>
+            </div>
+            <p>
+                <span class="highlight">Dari PADILL untuk kamu...</span>
+            </p>
+            <p>
+                <i class="fas fa-volume-mute" style="color: #dc2626;"></i> 
+                Aku sadar akhir-akhir ini aku <strong>gak dengerin kamu</strong>. Kamu ngomong, cerita, curhat, tapi aku sibuk sendiri. Sibuk main HP, sibuk dengan kerjaan yang ga penting, sibuk dengan dunia aku sendiri.
+            </p>
+            <p>
+                <i class="fas fa-mobile-alt" style="color: #dc2626;"></i>
+                Aku cuek, gak peka, dan gak sadar kalau kamu butuh didengar. Aku baru nyadar setelah lihat kamu nangis. Itu benar-benar menghancurkan aku.
+            </p>
+            <div class="sad-moment">
+                SAMPE KAMU NANGIS
+            </div>
+            <p style="text-align: center;">
+                <i class="fas fa-tint" style="font-size: 2rem; color: #3b82f6;"></i>
+                <i class="fas fa-tint" style="font-size: 2.5rem; color: #3b82f6;"></i>
+                <i class="fas fa-tint" style="font-size: 3rem; color: #3b82f6;"></i>
+            </p>
+            <p style="text-align: center; font-weight: 600; font-size: 1.4rem;">
+                Maafin PADILL, ya? 😢🙏
+            </p>
+        </div>
+
+        <!-- Kesalahan PADILL -->
+        <div class="mistakes-list">
+            <div class="mistake-item">
+                <div class="mistake-icon"><i class="fas fa-ear-deaf"></i></div>
+                <div class="mistake-text"><strong>Gak dengerin kamu</strong> - padahal kamu cuma minta didengerin</div>
+            </div>
+            <div class="mistake-item">
+                <div class="mistake-icon"><i class="fas fa-mobile-alt"></i></div>
+                <div class="mistake-text"><strong>Sibuk sendiri</strong> - lebih milih scroll medsos daripada dengerin cerita kamu</div>
+            </div>
+            <div class="mistake-item">
+                <div class="mistake-icon"><i class="fas fa-sad-cry"></i></div>
+                <div class="mistake-text"><strong>Bikin kamu nangis</strong> - dan itu penyesalan terbesar PADILL</div>
+            </div>
+        </div>
+
+        <!-- Janji PADILL -->
+        <div class="promise-section">
+            <div class="promise-title">💔 PADILL JANJI 💔</div>
+            <div class="promise-grid">
+                <div class="promise-card">
+                    <i class="fas fa-ear-listen"></i>
+                    <p>Bakal Dengerin Kamu</p>
+                </div>
+                <div class="promise-card">
+                    <i class="fas fa-ban"></i>
+                    <p>Ga main hp Saat Kamu Ngomong</p>
+                </div>
+                <div class="promise-card">
+                    <i class="fas fa-heart"></i>
+                    <p>Prioritasin Kamu</p>
+                </div>
+                <div class="promise-card">
+                    <i class="fas fa-hand-peace"></i>
+                    <p>Gak Aku Ulangi</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUESTION BOX -->
+        <div class="question-box">
+            <h2>Apakah kamu sudah memaafkan PADILL?</h2>
+            
+            <div class="button-group">
+                <!-- Tombol SUDAH MAAFIN -->
+                <button class="btn-choice btn-maaf" id="maafBtn">
+                    <i class="fas fa-heart"></i> SUDAH MAAFIN
+                </button>
+
+                <!-- Tombol BELUM MAAFIN -->
+                <button class="btn-choice btn-belum" id="belumBtn">
+                    <i class="fas fa-times-circle"></i> BELUM MAAFIN
+                </button>
+            </div>
+
+            <!-- Tombol Chat PADILL (opsional) -->
+            <button class="btn-wa" id="waBtn">
+                <i class="fab fa-whatsapp"></i> CHAT PADILL
+            </button>
+        </div>
+
+        <!-- RESPONSE SECTION (muncul setelah klik salah satu) -->
+        <div id="responseSection" class="response-section">
+            <div class="response-card">
+                <h2 id="responseTitle">❤️ TERIMA KASIH ❤️</h2>
+                
+                <!-- WhatsApp Notification -->
+                <div class="wa-notification" id="waNotification">
+                    <i class="fab fa-whatsapp"></i>
+                    <p id="waMessage">Notifikasi terkirim ke 0851-9492-4273</p>
+                </div>
+
+                <!-- Preview pesan yang dikirim -->
+                <div class="message-preview" id="messagePreview">
+                    <!-- Isi pesan akan diisi JavaScript -->
+                </div>
+
+                <p style="margin-top: 20px;">❤️❤️❤️</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <i class="fas fa-heart" style="color: #f59e0b;"></i> 
+            Klik SUDAH MAAFIN atau BELUM MAAFIN, nanti otomatis terkirim ke padill
+            <i class="fas fa-heart" style="color: #f59e0b;"></i>
+        </div>
+    </div>
+
+    <script>
+        // Create rain effect
+        function createRain() {
+            const rainBg = document.getElementById('rainBg');
+            for (let i = 0; i < 60; i++) {
+                const drop = document.createElement('div');
+                drop.className = 'drop';
+                drop.style.left = Math.random() * 100 + '%';
+                drop.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                drop.style.animationDelay = Math.random() * 2 + 's';
+                rainBg.appendChild(drop);
+            }
+        }
+
+        // Elements
+        const maafBtn = document.getElementById('maafBtn');
+        const belumBtn = document.getElementById('belumBtn');
+        const waBtn = document.getElementById('waBtn');
+        const responseSection = document.getElementById('responseSection');
+        const responseTitle = document.getElementById('responseTitle');
+        const waMessage = document.getElementById('waMessage');
+        const messagePreview = document.getElementById('messagePreview');
+
+        // Nomor tujuan (085194924273)
+        const myNumber = '6285194924273';
+        const displayNumber = '0851-9492-4273';
+
+        // Fungsi kirim notifikasi WhatsApp
+        function sendWhatsApp(status) {
+            let pesan = '';
+            let title = '';
+
+            if (status === 'maaf') {
+                // Pesan kalau SUDAH MAAFIN
+                pesan = `*HALO PADILL! AKU SUDAH MAAFIN KAMU* ❤️
+
+Aku sudah baca semua permintaan maaf kamu. Aku tahu kamu sadar dan mau berubah. Aku maafin kamu.
+
+Aku maafin karena:
+- Kamu akhirnya sadar kalau selama ini gak dengerin aku
+- Kamu ngaku sibuk sendiri dan cuek
+- Kamu nyesel karena bikin aku nangis
+
+Aku hargai usaha kamu minta maaf. Jangan nangis lagi ya. Aku sayang kamu. ❤️
+
+Sekarang kita baikan ya! Peluk hangat buat PADILL 🤗
+
+- Dari aku untuk PADILL -`;
+                
+                title = '❤️ KAMU SUDAH DIMAAFKAN ❤️';
+            } 
+            else if (status === 'belum') {
+                // Pesan kalau BELUM MAAFIN
+                pesan = `*HALO PADILL... AKU BELUM MAAFIN KAMU* 😢
+
+Aku sudah baca semua permintaan maaf kamu. Aku tahu kamu nyesel.
+
+Tapi aku masih butuh waktu. Aku masih sedih karena:
+- Kamu gak dengerin aku waktu aku butuh didengerin
+- Kamu sibuk sendiri dan cuek
+- Sampe aku nangis, baru kamu sadar
+
+Tapi aku hargai usaha kamu minta maaf. Nanti kalau aku sudah siap, aku kabarin ya.
+
+Jangan nangis terus, tapi aku belum bisa maafin sekarang.
+
+- Dari aku untuk PADILL -`;
+                
+                title = '😢 KAMU BELUM DIMAAFKAN 😢';
+            }
+
+            // Tampilkan di response section
+            responseTitle.innerHTML = title;
+            waMessage.innerHTML = `Notifikasi terkirim ke ${displayNumber}`;
+            messagePreview.innerHTML = `<strong>✉️ PESAN YANG DIKIRIM:</strong><br><br>${pesan.replace(/\n/g, '<br>')}`;
+
+            // Encode pesan untuk URL
+            const encodedPesan = encodeURIComponent(pesan);
+            
+            // Buat link WhatsApp
+            const waLink = `https://wa.me/${myNumber}?text=${encodedPesan}`;
+            
+            return waLink;
+        }
+
+        // Tombol SUDAH MAAFIN
+        maafBtn.addEventListener('click', function() {
+            // Tampilkan response
+            responseSection.style.display = 'block';
+            
+            // Kirim notifikasi "SUDAH MAAFIN"
+            const waLink = sendWhatsApp('maaf');
+            
+            // Hentikan rain (berhenti nangis - seneng)
+            const drops = document.querySelectorAll('.drop');
+            drops.forEach(drop => {
+                drop.style.animationPlayState = 'paused';
+                drop.style.opacity = '0.2';
+            });
+
+            // Efek hati bahagia
+            for (let i = 0; i < 25; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.style.position = 'fixed';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.top = Math.random() * 100 + '%';
+                    heart.style.fontSize = '2.5rem';
+                    heart.style.zIndex = '9999';
+                    heart.style.pointerEvents = 'none';
+                    heart.innerHTML = '❤️';
+                    heart.style.animation = 'pop 1s ease-out';
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 1000);
+                }, i * 80);
+            }
+
+            // Ubah tombol
+            maafBtn.style.opacity = '0.8';
+            belumBtn.style.opacity = '0.6';
+            
+            // Scroll ke response
+            responseSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            // Buka WhatsApp setelah 1 detik
+            setTimeout(() => {
+                if (confirm('Buka WhatsApp untuk mengirim notifikasi ke 0851-9492-4273?')) {
+                    window.open(waLink, '_blank');
+                }
+            }, 1000);
+        });
+
+        // Tombol BELUM MAAFIN
+        belumBtn.addEventListener('click', function() {
+            // Tampilkan response
+            responseSection.style.display = 'block';
+            
+            // Kirim notifikasi "BELUM MAAFIN"
+            const waLink = sendWhatsApp('belum');
+            
+            // Rain tetap jalan (masih sedih)
+            
+            // Ubah tombol
+            belumBtn.style.opacity = '0.8';
+            maafBtn.style.opacity = '0.6';
+            
+            // Scroll ke response
+            responseSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            // Buka WhatsApp setelah 1 detik
+            setTimeout(() => {
+                if (confirm('Buka WhatsApp untuk mengirim notifikasi ke 0851-9492-4273?')) {
+                    window.open(waLink, '_blank');
+                }
+            }, 1000);
+        });
+
+        // Tombol CHAT PADILL
+        waBtn.addEventListener('click', function() {
+            const pesanChat = "Hai PADILL, aku udah lihat website kamu...";
+            const encodedPesan = encodeURIComponent(pesanChat);
+            const waLink = `https://wa.me/${myNumber}?text=${encodedPesan}`;
+            window.open(waLink, '_blank');
+        });
+
+        // Initialize rain
+        createRain();
+    </script>
+</body>
+</html>
